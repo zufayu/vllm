@@ -8,7 +8,7 @@ ARG TRITON_VERSION=3.8.0+git669b31ac
 ARG TRITON_REPO="https://github.com/ROCm/triton.git"
 ARG FA_BRANCH="0e60e394"
 ARG FA_REPO="https://github.com/Dao-AILab/flash-attention.git"
-ARG AITER_BRANCH="codex/aiter-v0.1.30-post2-flydsl"
+ARG AITER_BRANCH="v0.1.30.post2"
 ARG AITER_REPO="https://github.com/ROCm/aiter.git"
 ARG MORI_BRANCH="v1.2.3.post1"
 ARG MORI_REPO="https://github.com/ROCm/mori.git"
@@ -237,7 +237,7 @@ FROM base AS build_aiter
 ARG AITER_BRANCH
 ARG AITER_REPO
 ARG USE_SCCACHE
-RUN git clone --recursive --branch ${AITER_BRANCH} ${AITER_REPO} && git -C aiter rev-parse HEAD | grep -Fx 7ddf552074e4e9867cf7e49c1df71ff6d20f92e8
+RUN git clone --recursive --branch ${AITER_BRANCH} ${AITER_REPO} && git -C aiter rev-parse HEAD | grep -Fx 1bba3f6fa03caf95ebc0001ecc570151de82b412
 RUN cd aiter \
     && git submodule update --init --recursive \
     && pip install -r requirements.txt
