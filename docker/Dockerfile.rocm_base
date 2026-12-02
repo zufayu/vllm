@@ -204,7 +204,7 @@ RUN mkdir -p /app/install && cp /app/flash-attention/dist/*.whl /app/install
 FROM base AS build_aiter
 ARG AITER_BRANCH
 ARG AITER_REPO
-RUN git clone --recursive --branch ${AITER_BRANCH} ${AITER_REPO} && git -C aiter rev-parse HEAD | grep -Fx e58db39ad27b69a6d1bdfcf98763eec5f2937372
+RUN git clone --recursive --branch ${AITER_BRANCH} ${AITER_REPO} && git -C aiter rev-parse HEAD | grep -Fx 7ddf552074e4e9867cf7e49c1df71ff6d20f92e8
 RUN --mount=type=cache,target=/root/.cache/pip cd aiter \
     && git submodule update --init --recursive \
     && pip install -r requirements.txt
