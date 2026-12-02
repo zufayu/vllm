@@ -720,6 +720,9 @@ RUN --mount=type=cache,id=vllm-rocm-ccache,target=/root/.cache/ccache \
     && export CCACHE_BASEDIR="$PWD" \
     && export SETUPTOOLS_SCM_PRETEND_VERSION="$(cat /tmp/vllm-version.txt)" \
     && echo "Building wheel with version: ${SETUPTOOLS_SCM_PRETEND_VERSION}" \
+    && HIPCCL_INCLUDE="$(python3 -c 'import pathlib, sysconfig; print(pathlib.Path(sysconfig.get_path("purelib")) / "_rocm_sdk_devel" / "include" / "hipccl")')" \
+    && test -d "$HIPCCL_INCLUDE" \
+    && export CPATH="$HIPCCL_INCLUDE${CPATH:+:$CPATH}" \
     && MAX_JOBS="${MAX_JOBS:-$(nproc)}" python3 setup.py bdist_wheel --dist-dir=dist
 
 FROM scratch AS export_vllm_wheel_release
